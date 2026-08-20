@@ -13,7 +13,7 @@ Building the web by day. Competing in mahjong by night.
 - **Dev Portfolio**: [nikorasu.dev](https://nikorasu.dev)
 - **Mahjong Site**: [nikorasu.pro](https://nikorasu.pro)
 - **NPMahjong**: [npmahjong.com](https://npmahjong.com)
-- **Twitter**: [@_xkime](https://twitter.com/_xkime)
+- **Twitter**: [@nikorasu_pro](https://twitter.com/nikorasu_pro)
 - **GitHub**: [nicolas-webdev](https://github.com/nicolas-webdev)
 
 ---
