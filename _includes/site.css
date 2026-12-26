@@ -88,10 +88,13 @@ section > h2, .head h2, .write h2 { font-size: clamp(1.875rem, 1.4rem + 2vw, 3re
 .what { grid-column: 1 / -1; color: var(--soft); }
 .since:lang(en) { display: none; }
 .doors { grid-column: 1 / -1; display: grid; gap: .625rem; margin-top: .625rem; }
-.door .face { display: grid; grid-template-columns: 1fr auto; gap: .125rem .75rem; align-items: center; padding: .625rem .875rem .6875rem; line-height: 1.4; }
-.door b { font-size: 1.125rem; grid-column: 1; grid-row: 1; }
-.door .shown { grid-column: 1; grid-row: 1; justify-self: end; color: var(--gold); font-size: .9375rem; }
-.door .text { grid-column: 1; grid-row: 2; color: var(--soft); font-size: .9375rem; }
+.door .face { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .125rem .75rem; align-items: center; padding: .625rem .875rem .6875rem; line-height: 1.4; }
+.door .face > :not(.icon) { grid-column: 1; }
+/* Two texts at the ends of one line. When they do not fit, the second goes under the first */
+.pair { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: .75rem; }
+.door b { font-size: clamp(1.0625rem, 4.6vw, 1.125rem); }
+.door .shown { color: var(--gold); font-size: .9375rem; }
+.door .text { color: var(--soft); font-size: .9375rem; }
 .door .langs { display: none; color: var(--muted); }
 .door .icon { grid-column: 2; grid-row: 1 / span 2; color: var(--gold); }
 .gold .shown, .gold .text, .gold .langs, .gold .icon { color: #000; }
@@ -212,7 +215,7 @@ section > h2, .head h2, .write h2 { font-size: clamp(1.875rem, 1.4rem + 2vw, 3re
   .clock { font-size: .9375rem; }
   .door .face { padding: .75rem 1.125rem .8125rem; }
   .door b { font-size: 1.25rem; }
-  .door .langs { display: block; grid-column: 1; grid-row: 2; justify-self: end; font-size: .875rem; letter-spacing: .04em; }
+  .door .langs { display: block; font-size: .875rem; letter-spacing: .04em; }
 
   .code, .journey, .contact, .gates { padding-top: 8rem; scroll-margin-top: -4.5rem; }
 

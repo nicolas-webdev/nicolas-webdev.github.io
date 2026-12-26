@@ -105,9 +105,8 @@
           <ul class="doors">
             {%- for door in h.doors %}
             <li><a class="tile door{% if half == 'day' %} gold{% endif %}" href="{{ door.url[l] | default: door.url.en }}"><span class="face">
-              <b>{{ door.name[l] | default: door.name.en }}</b> <span class="shown">{{ door.shown }}</span>
-              <span class="text">{% include t.html v=door.text %}</span>
-              <span class="langs">{% for code in door.languages %}<span>{{ code | upcase }}</span> {% endfor %}</span>
+              <span class="pair"><b>{{ door.name[l] | default: door.name.en }}</b> <span class="shown">{{ door.shown }}</span></span>
+              <span class="pair"><span class="text">{% include t.html v=door.text %}</span> <span class="langs">{% for code in door.languages %}<span>{{ code | upcase }}</span> {% endfor %}</span></span>
               {% include icon.html name="on" %}
             </span></a></li>
             {%- endfor %}
