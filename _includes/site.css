@@ -60,9 +60,11 @@ section > h2, .head h2, .write h2 { font-size: clamp(1.875rem, 1.4rem + 2vw, 3re
 /* Bar */
 .bar { position: sticky; top: 0; z-index: 2; background: var(--bg); border-bottom: 1px solid var(--line); font-size: .9375rem; }
 .bar .wrap { display: flex; align-items: center; height: var(--bar); }
-.bar a { display: flex; align-items: center; height: 100%; padding-inline: .4rem; min-width: 2.75rem; justify-content: center; text-decoration: none; white-space: nowrap; }
-.bar nav { display: flex; height: 100%; margin-left: auto; }
+.bar a { display: flex; flex: none; align-items: center; height: 100%; padding-inline: .4rem; min-width: 2.75rem; justify-content: center; text-decoration: none; white-space: nowrap; }
+/* With very large text the sections scroll sideways, so the name and the language stay on the screen */
+.bar nav { display: flex; height: 100%; min-width: 0; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
 .bar nav a { color: var(--soft); box-shadow: inset 0 0 0 var(--gold); }
+.bar nav a:focus-visible { outline-offset: -3px; }
 .bar a:hover, .bar nav a[aria-current] { color: var(--text); }
 .bar nav a[aria-current] { box-shadow: inset 0 -3px 0 var(--gold); }
 .bar .bar-name { padding-left: 0; font-weight: 700; justify-content: flex-start; }
@@ -79,7 +81,7 @@ section > h2, .head h2, .write h2 { font-size: clamp(1.875rem, 1.4rem + 2vw, 3re
 .also { display: flex; flex-wrap: wrap; gap: 0 1.25rem; align-items: baseline; margin-top: .375rem; font-size: 1.25rem; font-weight: 700; }
 .place { font-size: 1rem; font-weight: 400; color: var(--soft); }
 .tagline { margin-top: .25rem; color: var(--soft); }
-.tagline span { white-space: nowrap; }
+.tagline span { display: inline-block; }
 .tagline b { color: var(--gold); }
 .half { display: grid; grid-template-columns: 1fr auto; column-gap: .5rem; align-items: baseline; margin-top: 1.25rem; }
 .half h2 { font-size: 1.0625rem; }
@@ -157,6 +159,7 @@ section > h2, .head h2, .write h2 { font-size: clamp(1.875rem, 1.4rem + 2vw, 3re
 .goal img { width: 100%; height: auto; }
 .goal .wrap { padding-block: 1.75rem 3rem; }
 .goal h2 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem); line-height: 1.12; letter-spacing: -.015em; }
+.goal h2 .whole { display: inline-block; white-space: normal; }
 .goal h2:lang(ja) { font-size: clamp(1.625rem, 8.7vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
 .goal .label { display: block; margin-bottom: .5rem; font-size: 1.25rem; letter-spacing: 0; color: var(--gold); }
 .quote { margin-top: 1.25rem; font-size: 1.375rem; line-height: 1.4; color: var(--gold); }
@@ -181,10 +184,10 @@ section > h2, .head h2, .write h2 { font-size: clamp(1.875rem, 1.4rem + 2vw, 3re
 .speak li > span { color: var(--soft); }
 
 /* Nine Gates: a hand of nine links */
-.hand { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem .875rem; max-width: 27rem; margin-top: 2.25rem; }
+.hand { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem .875rem; max-width: 27rem; margin-top: 2.25rem; }
 .gate { display: block; text-align: center; text-decoration: none; }
 .gate .face { display: grid; align-content: center; justify-items: center; gap: .625rem; aspect-ratio: 3 / 3.8; }
-.numeral { font-size: 2.75rem; font-weight: 700; line-height: 1; }
+.numeral { font-size: min(2.75rem, 14vw); font-weight: 700; line-height: 1; }
 .gate .icon { width: 1.75rem; height: 1.75rem; color: var(--gold); }
 .gate .name { display: block; margin-top: .5rem; font-size: .9375rem; }
 
