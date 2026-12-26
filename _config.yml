@@ -3,5 +3,7 @@
 url: https://nicolas-webdev.github.io
 title: Nicolas Ishihara
 timezone: Asia/Tokyo
+# GitHub adds a default theme, and its unused stylesheet to the site, unless told not to.
+theme: null
 exclude:
   - README.md
