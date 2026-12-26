@@ -14,14 +14,15 @@
 }
 
 /* Every character the pages use. Anything typed later falls through to Google's "Noto Sans JP". */
-@font-face { font-family: "Site Latin"; src: url(/assets/fonts/noto-sans-jp-latin.woff2) format("woff2"); font-weight: 400 700; font-display: block; }
-@font-face { font-family: "Site Japanese"; src: url(/assets/fonts/noto-sans-jp-{{ include.japanese | default: page.lang }}.woff2) format("woff2"); font-weight: 400 700; font-display: block; }
+@font-face { font-family: "Site Latin"; src: url(/assets/fonts/noto-sans-jp-latin.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Site Japanese"; src: url(/assets/fonts/noto-sans-jp-{{ include.japanese | default: page.lang }}.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
 @font-face { font-family: "Site Mono"; src: url(/assets/fonts/jetbrains-mono.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 {% include portrait-font.css %}
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; padding: 0; }
 [hidden] { display: none !important; }
+.waiting body { visibility: hidden; }
 ul, ol { list-style: none; }
 img, svg { display: block; max-width: 100%; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar) + 1.5rem); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; background: var(--bg); }
@@ -41,6 +42,8 @@ a:hover { text-decoration-color: var(--gold); }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .icon { width: 1.25rem; height: 1.25rem; fill: currentColor; flex: none; }
 .term { display: inline-block; color: var(--gold); }
+/* Room for a thumb around a link in a list, without moving its text */
+.steps a, .career a, .email a { display: inline-block; padding-block: .5625rem; margin-block: -.5625rem; }
 /* The arrow of a link to another site. In the padding, so it stays with the last word. */
 .out { padding-right: 1.1em; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23C6AE6F' d='M7 5h12v12h-2.600V9.440L6.840 19 5 17.160 14.560 7.600H7z'/%3E%3C/svg%3E") right center / .8em no-repeat; }
 section > h2, .head h2, .write h2 { font-size: clamp(1.875rem, 1.4rem + 2vw, 3rem); letter-spacing: -.01em; }
@@ -78,9 +81,9 @@ section > h2, .head h2, .write h2 { font-size: clamp(1.875rem, 1.4rem + 2vw, 3re
 .tagline { margin-top: .25rem; color: var(--soft); }
 .tagline span { white-space: nowrap; }
 .tagline b { color: var(--gold); }
-.half { display: grid; grid-template-columns: 1fr auto; column-gap: .75rem; align-items: baseline; margin-top: 1.25rem; }
-.half h2 { font-size: 1.125rem; }
-.clock { display: none; color: var(--gold); font-size: .9375rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.half { display: grid; grid-template-columns: 1fr auto; column-gap: .5rem; align-items: baseline; margin-top: 1.25rem; }
+.half h2 { font-size: 1.0625rem; }
+.clock { display: none; color: var(--gold); font-size: .875rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 [data-osaka="day"] .day .clock, [data-osaka="night"] .night .clock { display: block; }
 .what { grid-column: 1 / -1; color: var(--soft); }
 .since:lang(en) { display: none; }
@@ -94,7 +97,8 @@ section > h2, .head h2, .write h2 { font-size: clamp(1.875rem, 1.4rem + 2vw, 3re
 .gold .shown, .gold .text, .gold .langs, .gold .icon { color: #000; }
 
 /* Open source */
-.code, .journey, .contact, .gates { padding-block: 4.5rem 0; }
+/* The negative margin lets a link to a section land on its heading, not on the space above it */
+.code, .journey, .contact, .gates { padding-block: 4.5rem 0; scroll-margin-top: -1.5rem; }
 .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 2rem; }
 .more, .links a { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .projects { display: grid; gap: 2.5rem 4rem; margin-top: 2rem; }
@@ -107,7 +111,7 @@ section > h2, .head h2, .write h2 { font-size: clamp(1.875rem, 1.4rem + 2vw, 3re
 .projects h3 + p { margin-top: .375rem; font-size: 1.0625rem; }
 .meta { margin-top: .75rem; color: var(--muted); font-size: .9375rem; }
 .command { display: flex; gap: .5rem; margin-top: 1.25rem; }
-.command code { display: grid; align-items: center; min-width: 0; margin-bottom: 5px; padding: .5rem .875rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); font: 400 .875rem/1.5 "Site Mono", ui-monospace, monospace; font-variant-ligatures: none; }
+.command code { display: grid; align-items: center; min-width: 0; margin-bottom: 5px; padding: .5rem .875rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); font: 400 .875rem/1.5 "Site Mono", ui-monospace, monospace; font-variant-ligatures: none; text-wrap: wrap; }
 .copy { display: grid; flex: none; }
 .copy .face { display: grid; place-items: center; min-height: 2.75rem; padding-inline: 1rem; font-size: .9375rem; font-weight: 700; }
 .copy .label, .copy .icon { grid-area: 1 / 1; }
@@ -121,6 +125,7 @@ section > h2, .head h2, .write h2 { font-size: clamp(1.875rem, 1.4rem + 2vw, 3re
 .career { position: relative; padding-left: var(--lanes); }
 .career h3 { font-size: 1.375rem; }
 .career li { display: flex; flex-wrap: wrap; column-gap: .5em; color: var(--soft); margin-top: .375rem; }
+.career li + li { margin-top: 1.125rem; }
 .years { margin-top: 2.5rem; }
 .year { position: relative; padding: 1.125rem 0 1.25rem var(--lanes); }
 .year h3 { font-size: 1.5rem; line-height: 1; font-variant-numeric: tabular-nums; color: var(--gold); }
@@ -149,7 +154,7 @@ section > h2, .head h2, .write h2 { font-size: clamp(1.875rem, 1.4rem + 2vw, 3re
 .goal img { width: 100%; height: auto; }
 .goal .wrap { padding-block: 1.75rem 3rem; }
 .goal h2 { font-size: clamp(2rem, 1.4rem + 2.6vw, 3.5rem); line-height: 1.12; letter-spacing: -.015em; }
-.goal h2:lang(ja) { line-height: 1.35; letter-spacing: 0; }
+.goal h2:lang(ja) { font-size: clamp(1.625rem, 8.7vw, 2.5rem); line-height: 1.35; letter-spacing: 0; }
 .goal .label { display: block; margin-bottom: .5rem; font-size: 1.25rem; letter-spacing: 0; color: var(--gold); }
 .quote { margin-top: 1.25rem; font-size: 1.375rem; line-height: 1.4; color: var(--gold); }
 .about, .caption { margin-top: 1.25rem; color: var(--soft); max-width: 34rem; }
@@ -173,7 +178,7 @@ section > h2, .head h2, .write h2 { font-size: clamp(1.875rem, 1.4rem + 2vw, 3re
 .speak li > span { color: var(--soft); }
 
 /* Nine Gates: a hand of nine links */
-.hand { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem .875rem; margin-top: 2.25rem; }
+.hand { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem .875rem; max-width: 27rem; margin-top: 2.25rem; }
 .gate { display: block; text-align: center; text-decoration: none; }
 .gate .face { display: grid; align-content: center; justify-items: center; gap: .625rem; aspect-ratio: 3 / 3.8; }
 .numeral { font-size: 2.75rem; font-weight: 700; line-height: 1; }
@@ -204,11 +209,12 @@ section > h2, .head h2, .write h2 { font-size: clamp(1.875rem, 1.4rem + 2vw, 3re
   .tagline { font-size: 1.125rem; }
   .half { margin-top: 1.75rem; }
   .half h2 { font-size: 1.375rem; }
+  .clock { font-size: .9375rem; }
   .door .face { padding: .75rem 1.125rem .8125rem; }
   .door b { font-size: 1.25rem; }
   .door .langs { display: block; grid-column: 1; grid-row: 2; justify-self: end; font-size: .875rem; letter-spacing: .04em; }
 
-  .code, .journey, .contact, .gates { padding-top: 8rem; }
+  .code, .journey, .contact, .gates { padding-top: 8rem; scroll-margin-top: -4.5rem; }
 
   .journey { --year: 8rem; }
   .careers, .year { grid-template-columns: var(--year) minmax(0, 1fr) minmax(0, 1fr); }
@@ -244,7 +250,15 @@ section > h2, .head h2, .write h2 { font-size: clamp(1.875rem, 1.4rem + 2vw, 3re
   .routes a { grid-template-columns: 1fr auto auto; }
   .routes .shown { grid-row: 1; grid-column: 2; }
   .routes .icon { grid-column: 3; grid-row: 1; }
-  .hand { grid-template-columns: repeat(9, 1fr); gap: .625rem; }
+  .hand { grid-template-columns: repeat(9, 1fr); gap: .625rem; max-width: none; }
+}
+
+/* A short laptop window: keep all three sites in the first screen */
+@media (min-width: 52rem) and (max-height: 48rem) {
+  .hero { padding-block: 1rem; }
+  .hero h1, .hero h1:lang(ja) { font-size: 3.5rem; }
+  .half { margin-top: 1.125rem; }
+  .portrait { max-height: calc(100svh - var(--bar) - 2rem); }
 }
 
 @media (min-width: 64rem) {

@@ -259,7 +259,7 @@ journey:
     tech:
       - title:
           en: "Interim Japan Country Manager"
-          ja: "暫定|カントリーマネージャー|（日本）"
+          ja: "日本の|暫定|カントリーマネージャー"
         note:
           en: "Vercel, to November 2026"
           ja: "Vercel、|2026年11月まで"
@@ -319,7 +319,7 @@ contact:
         en: https://npmahjong.com/contact
     - text:
         en: "Press kit: bios and photos"
-        ja: "プレスキット：|プロフィール文と|写真"
+        ja: "プレスキット：|プロフィール文と写真"
       shown: nikorasu.dev
       url:
         en: https://www.nikorasu.dev/press

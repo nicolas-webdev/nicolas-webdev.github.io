@@ -1,0 +1,10 @@
+<script>
+    // Show the page when its letters are here, so none drop in late. After 1.2 seconds, show it anyway.
+    (function (page) {
+      if (!document.fonts) return;
+      var show = function () { page.classList.remove('waiting'); };
+      page.classList.add('waiting');
+      setTimeout(show, 1200);
+      Promise.all(['Site Latin', 'Site Japanese', 'Portrait'].map(function (name) { return document.fonts.load('1em "' + name + '"'); })).then(show, show);
+    })(document.documentElement);
+  </script>
