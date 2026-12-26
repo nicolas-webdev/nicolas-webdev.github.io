@@ -1,0 +1,6 @@
+{%- comment -%} A text that links to the page confirming it, when there is one. {%- endcomment -%}
+{%- if include.url -%}
+  {%- if include.url contains "nikorasu.dev" -%}<a href="{{ include.url }}">{% include t.html v=include.v %}</a>
+  {%- else -%}<a href="{{ include.url }}" target="_blank" rel="noopener">{% include out.html v=include.v %}</a>
+  {%- endif -%}
+{%- else -%}{% include t.html v=include.v %}{%- endif -%}

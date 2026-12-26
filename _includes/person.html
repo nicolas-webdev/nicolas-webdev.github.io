@@ -1,0 +1,30 @@
+{%- comment -%} Structured data. The @id is the one nikorasu.dev and nikorasu.pro use for the same person. {%- endcomment -%}
+{%- assign d = site.data.profile -%}
+{%- assign l = page.lang -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "@id": {{ site.url | append: page.url | append: "#page" | jsonify }},
+  "url": {{ site.url | append: page.url | jsonify }},
+  "name": {{ d.ui.title[l] | jsonify }},
+  "description": {{ include.description | jsonify }},
+  "inLanguage": {{ l | jsonify }},
+  "dateModified": {{ site.time | date: "%Y-%m-%d" | jsonify }},
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://www.nikorasu.pro/#person",
+    "name": {{ d.name.en | jsonify }},
+    "alternateName": [{{ d.name.ja | jsonify }}, {{ d.short_name.ja | jsonify }}, "xkime"],
+    "url": "https://www.nikorasu.dev",
+    "image": {{ site.url | append: "/android-chrome-512x512.png" | jsonify }},
+    "jobTitle": {{ d.job.title[l] | remove: "|" | jsonify }},
+    "worksFor": { "@type": "Organization", "name": {{ d.job.company | jsonify }} },
+    "memberOf": { "@type": "Organization", "name": {{ d.association.name[l] | remove: "|" | jsonify }}, "url": "https://npm2001.com" },
+    "homeLocation": { "@type": "Place", "name": "Osaka, Japan" },
+    "knowsLanguage": [{% for s in d.languages %}{{ s.lang | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}],
+    {%- assign separator = "" %}
+    "sameAs": [{% for g in d.gates %}{% unless g.url contains "mailto:" %}{{ separator }}{{ g.url | jsonify }}{% assign separator = ", " %}{% endunless %}{% endfor %}]
+  }
+}
+</script>

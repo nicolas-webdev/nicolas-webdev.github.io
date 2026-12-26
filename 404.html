@@ -1,0 +1,41 @@
+---
+layout: null
+lang: en
+permalink: /404.html
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found | {{ site.data.profile.name.en }}</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/noto-sans-jp-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/noto-sans-jp-ja.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+{% include site.css japanese="ja" %}
+.lost { display: grid; align-content: center; gap: 2.5rem; min-height: 100svh; padding-block: 3rem; }
+.blank .face { width: 7.5rem; aspect-ratio: 3 / 4; }
+.blank figcaption { margin-top: .625rem; color: var(--gold); }
+.lost h1 { font-size: clamp(1.75rem, 1.3rem + 2vw, 2.75rem); }
+.lost h1 + p { margin-top: .5rem; color: var(--soft); }
+.ways-home { display: grid; gap: .625rem; max-width: 33rem; }
+  </style>
+</head>
+<body>
+  <main class="lost wrap">
+    <figure class="blank"><span class="face"></span><figcaption><span lang="ja">白</span>, the blank tile</figcaption></figure>
+    <div>
+      <h1>There’s no page at this address.</h1>
+      <p lang="ja"><span class="phrases">このページは<wbr>見つかりませんでした。</span></p>
+    </div>
+    <nav class="ways-home" aria-label="Home">
+      <a class="tile door gold" href="/"><span class="face"><b>{{ site.data.profile.name.en }}</b> <span class="text">Home</span>{% include icon.html name="on" %}</span></a>
+      <a class="tile door" href="/ja/" lang="ja" hreflang="ja"><span class="face"><b>{{ site.data.profile.name.ja }}</b> <span class="text">トップページ</span>{% include icon.html name="on" %}</span></a>
+    </nav>
+  </main>
+</body>
+</html>

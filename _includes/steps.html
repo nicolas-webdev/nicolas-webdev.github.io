@@ -1,0 +1,12 @@
+{%- comment -%} One year of one career: include steps.html track="tech" steps=y.tech {%- endcomment %}
+          <ul class="steps {{ include.track }}">
+            {%- for s in include.steps %}
+            {%- assign term = nil %}{% if page.lang == "en" %}{% assign term = s.term %}{% endif %}
+            <li>
+              <h4>{% include source.html v=s.title url=s.source %}</h4>
+              {%- if s.note[page.lang] or term %}
+              <p>{% if s.note[page.lang] %}<span>{% include t.html v=s.note %}</span>{% endif %}{% if term %} <span class="term" lang="ja">{{ term }}</span>{% endif %}</p>
+              {%- endif %}
+            </li>
+            {%- endfor %}
+          </ul>

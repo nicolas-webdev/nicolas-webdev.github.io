@@ -1,0 +1,6 @@
+{%- comment -%}
+  The inside of a link that opens in a new tab: include out.html v=item.title about=item.name
+  The arrow is in the padding of .out, so it always stays with the last word.
+{%- endcomment -%}
+<span class="out">{% include t.html v=include.v %}</span><span class="hidden">{% if include.about %} {{ include.about | escape }}{% endif %} ({{ site.data.profile.ui.new_tab[page.lang] }})</span>
+{%- comment -%} No space may follow, or the underline runs into it. {%- endcomment -%}

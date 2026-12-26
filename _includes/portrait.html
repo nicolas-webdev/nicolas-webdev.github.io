@@ -1,0 +1,10 @@
+{%- comment -%}
+  The portrait, from portrait.txt. Every character sits on a 6 by 12 grid, so it
+  keeps its shape at any size, unlike centred text.
+{%- endcomment -%}
+{%- capture art -%}{% include portrait.txt %}{%- endcapture -%}
+{%- assign rows = art | split: "
+" -%}
+<svg class="portrait" viewBox="6 22 588 640" role="img" aria-label="{{ site.data.profile.ui.portrait[page.lang] | escape }}">
+{%- for row in rows -%}<text y="{{ forloop.index0 | times: 12 | plus: 10 }}" xml:space="preserve">{{ row }}</text>{%- endfor -%}
+</svg>

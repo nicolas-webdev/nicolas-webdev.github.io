@@ -1,0 +1,2 @@
+{%- comment -%} A copy button. It stays hidden until the script that makes it work has run. {%- endcomment -%}
+<button class="tile copy" type="button" hidden data-copy="{{ include.text | escape }}" data-done="{{ site.data.profile.ui.copied[page.lang] }}"><span class="face"><span class="label">{{ site.data.profile.ui.copy[page.lang] }}</span>{% include icon.html name="check" %}</span><span class="hidden"> {{ include.text | escape }}</span></button>

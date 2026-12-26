@@ -1,0 +1,6 @@
+{%- comment -%}
+  One text from _data/profile.yml in the language of the page: include t.html v=item.title
+  Japanese is wrapped so that a line only breaks where the data has a "|". Words in {} stay together.
+{%- endcomment -%}
+{%- assign text = include.v[page.lang] | default: include.v.en | default: include.v | escape | replace: "{", '<span class="whole">' | replace: "}", "</span>" -%}
+{%- if page.lang == "ja" -%}<span class="phrases">{{ text | replace: "|", "<wbr>" }}</span>{%- else -%}{{ text }}{%- endif -%}
