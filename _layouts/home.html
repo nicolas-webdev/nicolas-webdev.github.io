@@ -1,0 +1,255 @@
+{%- comment -%}
+  The whole page, for both languages. The words come from _data/profile.yml,
+  the styles from _includes/site.css.
+{%- endcomment -%}
+{%- assign d = site.data.profile -%}
+{%- assign ui = d.ui -%}
+{%- assign l = page.lang -%}
+{%- assign name = d.name[l] -%}
+{%- assign job_title = d.job.title[l] | remove: "|" -%}
+{%- assign association = d.association.name[l] | remove: "|" -%}
+{%- assign description = ui.description[l] | replace: "COMPANY", d.job.company | replace: "JOB", job_title | replace: "ASSOCIATION", association -%}
+{%- assign job_at = ui.job_at[l] | replace: "COMPANY", d.job.company | replace: "JOB", job_title -%}
+{%- assign page_url = site.url | append: page.url -%}
+<!DOCTYPE html>
+<html lang="{{ l }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ ui.title[l] | escape }}</title>
+  <meta name="description" content="{{ description | escape }}">
+  <meta name="theme-color" content="#000000">
+  <link rel="canonical" href="{{ page_url }}">
+  <link rel="alternate" hreflang="en" href="{{ site.url }}/">
+  <link rel="alternate" hreflang="ja" href="{{ site.url }}/ja/">
+  <link rel="alternate" hreflang="x-default" href="{{ site.url }}/">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="{{ d.name.en | escape }}">
+  <meta property="og:title" content="{{ ui.title[l] | escape }}">
+  <meta property="og:description" content="{{ description | escape }}">
+  <meta property="og:url" content="{{ page_url }}">
+  <meta property="og:image" content="{{ site.url }}/assets/img/share-{{ l }}.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ ui.portrait[l] | escape }}">
+  <meta property="og:locale" content="{% if l == 'ja' %}ja_JP{% else %}en_US{% endif %}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@nikorasu_pro">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+
+  <link rel="preload" href="/assets/fonts/noto-sans-jp-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/noto-sans-jp-{{ l }}.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+{% include site.css %}
+  </style>
+  {% include hold.html %}
+  {%- comment -%} Only for characters added after the font files were cut: see README.md {%- endcomment %}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..700&amp;display=swap" media="print" onload="this.media='all'">
+  <script>
+    // Is it day or night in Osaka? Set before the first paint, so nothing changes under the reader.
+    (function () {
+      var time = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+      window.osaka = function () {
+        var now = time.format(new Date()), hour = parseInt(now, 10);
+        document.documentElement.dataset.osaka = hour >= 6 && hour < 18 ? 'day' : 'night';
+        document.querySelectorAll('.clock time').forEach(function (el) { el.textContent = now; });
+      };
+      window.osaka();
+    })();
+  </script>
+  {% include person.html description=description %}
+</head>
+<body id="top">
+  <a class="skip" href="#main">{% include t.html v=ui.skip %}</a>
+
+  <header class="bar">
+    <div class="wrap">
+      <a class="bar-name" href="#top"><span class="long">{{ name }}</span><span class="short">{{ d.short_name[l] }}</span></a>
+      <nav aria-label="{{ ui.sections[l] }}">
+        <a href="#open-source">{{ ui.open_source_short[l] }}</a>
+        <a href="#journey">{{ ui.journey_short[l] }}</a>
+        <a href="#contact">{{ ui.contact_short[l] }}</a>
+      </nav>
+      {%- if l == "ja" %}
+      <a class="bar-lang" href="/" hreflang="en" lang="en">{{ ui.other_language.ja }}</a>
+      {%- else %}
+      <a class="bar-lang" href="/ja/" hreflang="ja" lang="ja">{{ ui.other_language.en }}</a>
+      {%- endif %}
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap">
+      <div class="intro">
+        <h1>{{ name }}</h1>
+        <p class="also">{% if l == "ja" %}<span lang="en">{{ d.name.en }}</span>{% else %}<span lang="ja">{{ d.name.ja }}</span>{% endif %}<span class="place">{% include t.html v=d.place %}</span></p>
+        <p class="tagline">{% for part in d.tagline %}{% unless forloop.first %} <b>×</b> {% endunless %}<span>{{ part[l] }}</span>{% endfor %}</p>
+        {%- assign halves = "day,night" | split: "," -%}
+        {%- for half in halves -%}
+        {%- assign h = d[half] %}
+        <div class="half {{ half }}">
+          <h2>{% include t.html v=h.line %}</h2>
+          <p class="clock" aria-hidden="true"><time></time> JST</p>
+          <p class="what">
+            {%- if half == "day" -%}
+              {% include t.html v=job_at %}
+            {%- else -%}
+              {{ association | escape }}<span class="since">{{ ui.since[l] | replace: "YEAR", d.association.since | escape }}</span>
+            {%- endif -%}
+          </p>
+          <ul class="doors">
+            {%- for door in h.doors %}
+            <li><a class="tile door{% if half == 'day' %} gold{% endif %}" href="{{ door.url[l] | default: door.url.en }}"><span class="face">
+              <span class="pair"><b>{{ door.name[l] | default: door.name.en }}</b> <span class="shown">{{ door.shown }}</span></span>
+              <span class="pair"><span class="text">{% include t.html v=door.text %}</span> <span class="langs">{% for code in door.languages %}<span>{{ code | upcase }}</span> {% endfor %}</span></span>
+              {% include icon.html name="on" %}
+            </span></a></li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endfor %}
+      </div>
+      {% include portrait.html %}
+    </section>
+    <script>osaka();</script>
+
+    <section class="code wrap" id="open-source" aria-labelledby="open-source-title">
+      <div class="head">
+        <h2 id="open-source-title">{% include t.html v=ui.open_source %}</h2>
+        <a class="more" href="https://github.com/nicolas-webdev?tab=repositories" target="_blank" rel="noopener">{% include out.html v=ui.all_repositories %}</a>
+      </div>
+      <ul class="projects">
+        {%- for p in d.open_source %}
+        <li>
+          <img src="{{ p.icon }}" alt="" width="256" height="256" loading="lazy">
+          <div>
+            <h3>{{ p.name }}</h3>
+            <p>{% include t.html v=p.text %}</p>
+            <p class="meta">{{ p.made_with }}<br>{% include t.html v=p.needs %}</p>
+            {%- if p.command %}
+            <p class="command"><code>{{ p.command | escape | replace: "/", "/<wbr>" }}</code>{% include copy.html text=p.command %}</p>
+            {%- endif %}
+            <p class="links">
+              <a href="{{ p.url }}" target="_blank" rel="noopener">{% include out.html v=ui.source_code about=p.name %}</a>
+              {%- if p.demo %}
+              <a href="{{ p.demo }}" target="_blank" rel="noopener">{% include out.html v=ui.demo about=p.name %}</a>
+              {%- endif %}
+            </p>
+          </div>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+
+    <section class="journey wrap" id="journey" aria-labelledby="journey-title">
+      <h2 id="journey-title">{% include t.html v=ui.journey %}</h2>
+      <div class="careers">
+        {%- assign tracks = "tech,mahjong" | split: "," -%}
+        {%- for track in tracks -%}
+        {%- assign c = d.careers[track] %}
+        <div class="career {{ track }}">
+          <h3>{% include t.html v=c.title %}</h3>
+          <ul>
+            {%- for f in c.facts %}
+            <li>{% include source.html v=f url=f.source %}{% if l == "en" and f.term %} <span class="term" lang="ja">{{ f.term }}</span>{% endif %}</li>
+            {%- endfor %}
+          </ul>
+        </div>
+        {%- endfor %}
+      </div>
+      <ol class="years">
+        {%- assign tech_started = false -%}
+        {%- for y in d.journey %}
+        {%- if y.both %}
+        <li class="year both">
+          <h3>{{ y.year }}</h3>
+          <div class="turn"><p><b>{% include t.html v=y.both.title %}</b> <span>{% include t.html v=y.both.note %}</span></p></div>
+        </li>
+        {%- else %}
+        <li class="year{% unless tech_started %}{% if y.tech %} tech-starts{% else %} before-tech{% endif %}{% endunless %}{% if forloop.first %} mahjong-starts{% endif %}">
+          <h3>{{ y.year }}</h3>
+          {%- if y.tech %}{% assign tech_started = true %}{% include steps.html track="tech" steps=y.tech %}{% endif %}
+          {%- if y.mahjong %}{% include steps.html track="mahjong" steps=y.mahjong %}{% endif %}
+        </li>
+        {%- endif %}
+        {%- endfor %}
+        <li class="year today">
+          <h3>{% include t.html v=ui.now %}</h3>
+          <ul class="steps tech"><li>
+            <h4><a href="{{ d.job.source }}">{% include t.html v=job_at %}</a></h4>
+            <p>{% include t.html v=d.job.note %}</p>
+          </li></ul>
+          <ul class="steps mahjong"><li>
+            <h4>{% include t.html v=d.now.mahjong.title %}</h4>
+            <p>{% include t.html v=d.now.mahjong.note %}</p>
+          </li></ul>
+        </li>
+      </ol>
+    </section>
+
+    <section class="goal" aria-labelledby="goal-title">
+      <picture>
+        <source media="(max-width: 52rem)" type="image/webp" srcset="/assets/img/at-the-table-phone-640.webp 640w, /assets/img/at-the-table-phone-1100.webp 1100w" sizes="100vw">
+        <img src="/assets/img/at-the-table-1600.webp" srcset="/assets/img/at-the-table-1000.webp 1000w, /assets/img/at-the-table-1600.webp 1600w, /assets/img/at-the-table-2400.webp 2400w" sizes="(min-width: 90rem) 82rem, 92vw" width="1600" height="803" alt="{{ ui.photo[l] | escape }}" loading="lazy">
+      </picture>
+      <div class="wrap">
+        <h2 id="goal-title"><span class="label">{% include t.html v=ui.goal %}</span> {% include t.html v=d.goal.line %}</h2>
+        <p class="quote">{% if l == "ja" %}「{% else %}“{% endif %}{% include t.html v=d.goal.quote %}{% if l == "ja" %}」{% else %}”{% endif %}</p>
+        <p class="about">{% include t.html v=d.goal.about %}</p>
+        <p class="caption">{% include t.html v=d.goal.photo_caption %}</p>
+      </div>
+    </section>
+
+    <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+      <div class="write">
+        <h2 id="contact-title">{% include t.html v=ui.contact %}</h2>
+        <p class="line">{% include t.html v=d.contact.line %}</p>
+        <p class="email"><a href="mailto:{{ d.contact.email }}">{{ d.contact.email | replace: "@", "<wbr>@" }}</a>{% include copy.html text=d.contact.email %}</p>
+        <ul class="routes">
+          {%- for r in d.contact.routes %}
+          <li><a href="{{ r.url[l] | default: r.url.en }}"><span class="text">{% include t.html v=r.text %}</span> <span class="shown">{{ r.shown }}</span>{% include icon.html name="on" %}</a></li>
+          {%- endfor %}
+        </ul>
+      </div>
+      <div class="speak">
+        <h3>{% include t.html v=ui.languages %}</h3>
+        <ul>
+          {%- for s in d.languages %}
+          <li><b lang="{{ s.lang }}">{{ s.name }}</b> <span>{% if l == "en" and s.english != s.name %}<span class="hidden">{{ s.english }}: </span>{% endif %}{% include t.html v=s.level %}</span></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </section>
+
+    <section class="gates wrap" id="links" aria-labelledby="gates-title">
+      <h2 id="gates-title">{% include t.html v=ui.gates %}</h2>
+      <p class="line">{% include t.html v=ui.gates_text %}</p>
+      <ul class="hand">
+        {%- assign numerals = "一,二,三,四,五,六,七,八,九" | split: "," -%}
+        {%- for g in d.gates %}
+        <li><a class="gate" href="{{ g.url }}"{% unless g.own %} target="_blank" rel="noopener"{% endunless %}><span class="tile"><span class="face"><span class="numeral" lang="ja" aria-hidden="true">{{ numerals[forloop.index0] }}</span>{% include icon.html name=g.name %}</span></span><span class="name">{{ g.name }}{% unless g.own %}<span class="hidden"> ({{ ui.new_tab[l] }})</span>{% endunless %}</span></a></li>
+        {%- endfor %}
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot wrap">
+    <p class="ways">{% for way in d.footer %}<span>{% for stop in way %}{% unless forloop.first %} <b>→</b> {% endunless %}{% include t.html v=stop %}{% endfor %}</span> {% endfor %}</p>
+    <p class="about-page">
+      <span>{{ ui.updated[l] }} <time datetime="{{ site.time | date: '%Y-%m-%d' }}">{% if l == "ja" %}{{ site.time | date: "%Y年%-m月%-d日" }}{% else %}{{ site.time | date: "%-d %B %Y" }}{% endif %}</time></span>
+      <a href="https://github.com/nicolas-webdev/nicolas-webdev.github.io/blob/main/_data/profile.yml">{% include t.html v=ui.edit %}</a>
+      <a href="#top">{% include t.html v=ui.top %}</a>
+    </p>
+  </footer>
+
+  <p class="hidden" role="status" id="status"></p>
+  <script>
+{% include site.js %}
+  </script>
+</body>
+</html>

@@ -1,0 +1,484 @@
+# Everything this site says is in this file.
+#
+# To change it: open the file on GitHub, press the pencil, edit, commit to main.
+# Both pages (/ in English and /ja/ in Japanese) update in about a minute.
+#
+# `en` is the English text and `ja` the Japanese. Leave `ja` out and the
+# Japanese page shows the English. In `ja`, each | marks a place where the line
+# may break. It is never shown, and text without any still fits. Words in { }
+# stay on one line.
+
+name:
+  en: "Nicolas Ishihara"
+  ja: "石原ニコラス"
+short_name:
+  en: "Nicolas"
+  ja: "ニコラス"
+
+# Your job today. Changing it here updates the first screen, the last step of
+# the journey, the search description and the structured data, on both pages.
+# When you change jobs, move the old one into `journey` below first.
+job:
+  title:
+    en: "Field Engineer"
+    ja: "フィールドエンジニア"
+  company: "SpaceX Super Intelligence"
+  note:
+    en: "Founding member of the Japan team, since December 2026"
+    ja: "2026年12月から、|日本チームの|立ち上げメンバー"
+  source: https://www.nikorasu.dev/about
+
+association:
+  name:
+    en: "Japan Professional Mahjong Association"
+    ja: "日本プロ麻雀協会"
+  since: 2017
+
+place:
+  en: "Osaka, Japan"
+  ja: "日本・|大阪"
+
+tagline:
+  - en: "Professional Mahjong Player"
+    ja: "プロ雀士"
+  - en: "Software Engineer"
+    ja: "ソフトウェアエンジニア"
+
+day:
+  line:
+    en: "Building the web by day."
+    ja: "昼は、|Webを|作る。"
+  doors:
+    - name:
+        en: "Dev Portfolio"
+        ja: "開発ポートフォリオ"
+      shown: nikorasu.dev
+      url:
+        en: https://www.nikorasu.dev
+        ja: https://www.nikorasu.dev/ja
+      text:
+        en: "Articles, projects and talks"
+        ja: "記事、|制作実績、|登壇・|出演"
+      languages: [en, es, ja]
+
+night:
+  line:
+    en: "Competing in mahjong by night."
+    ja: "夜は、|麻雀で|勝負する。"
+  doors:
+    - name:
+        en: "Mahjong Site"
+        ja: "麻雀サイト"
+      shown: nikorasu.pro
+      url:
+        en: https://www.nikorasu.pro/en
+        ja: https://www.nikorasu.pro
+      text:
+        en: "Pro profile, record and bookings"
+        ja: "プロフィール、|戦績、|ご依頼"
+      languages: [ja, en, es]
+    - name:
+        en: "NPMahjong"
+        ja: "NPMahjong"
+      shown: npmahjong.com
+      url:
+        en: https://npmahjong.com
+      text:
+        en: "Learn riichi: free course, tools, coaching"
+        ja: "英語で|学ぶリーチ麻雀。|講座と|ツール"
+      languages: [en]
+
+open_source:
+  - name: "RubberDock"
+    icon: /assets/img/rubberdock.webp
+    text:
+      en: "Save and switch your macOS Dock layouts, from the menu bar or the terminal."
+      ja: "macOSの|Dockの|並びを|保存して、|メニューバーや|ターミナルから|切り替える|アプリ。"
+    made_with: "Swift, MIT"
+    needs:
+      en: "macOS 13 or newer"
+      ja: "macOS 13以降"
+    command: "npx github:nicolas-webdev/docklayout"
+    url: https://github.com/nicolas-webdev/docklayout
+    demo: https://github.com/nicolas-webdev/docklayout#demo
+  - name: "Mini Piano"
+    icon: /assets/img/mini-piano.webp
+    text:
+      en: "A tiny piano inside Raycast. Type to play, hold to sustain."
+      ja: "Raycastの|中で|開く|小さなピアノ。|キーを|打てば|鳴り、|押し続ければ|音が|伸びる。"
+    made_with: "TypeScript, MIT"
+    needs:
+      en: "Raycast for Mac"
+      ja: "Mac版Raycast"
+    url: https://github.com/nicolas-webdev/raycast-mini-piano
+
+# The two careers side by side. `term` is the Japanese name, shown on the
+# English page next to the text. `source` is the page that confirms the line.
+careers:
+  tech:
+    title:
+      en: "Tech Career"
+      ja: "テックの|経歴"
+    facts:
+      - en: "Next.js / React specialist, building for the web"
+        ja: "Next.js・Reactが|専門。|今も|毎週、|Webサイトや|ツールを|作っています"
+  mahjong:
+    title:
+      en: "Mahjong Career"
+      ja: "麻雀の|経歴"
+    facts:
+      - en: "Tenhou 7-dan, Phoenix Table"
+        ja: "天鳳7段・鳳凰卓プレーヤー"
+        term: "天鳳 鳳凰卓"
+        source: https://npm2001.com/player/nicolas/
+      - en: "Assistant instructor at Kosho Tsuchida’s mahjong class"
+        ja: "土田浩翔麻雀教室 アシスタント講師"
+        term: "土田浩翔麻雀教室"
+        source: https://osaka.tsuchida-kosho.com
+
+# Oldest first. A year can hold `tech`, `mahjong` or `both`.
+journey:
+  - year: 2009
+    mahjong:
+      - title:
+          en: "Started riichi mahjong online"
+          ja: "オンラインで|リーチ麻雀を|始める"
+        note:
+          en: "From Buenos Aires"
+          ja: "ブエノスアイレスから"
+  - year: 2015
+    tech:
+      - title:
+          en: "Taught Japanese"
+          ja: "日本語講師"
+        note:
+          en: "University of Buenos Aires’ language center, to 2016"
+          ja: "ブエノスアイレス大学 語学センター、|2016年まで"
+        source: https://www.nikorasu.dev/about
+  - year: 2016
+    both:
+      title:
+        en: "Moved to Japan"
+        ja: "日本へ"
+      note:
+        en: "With one goal: to become a professional mahjong player"
+        ja: "プロ雀士に|なるという|目標ひとつで"
+  - year: 2017
+    tech:
+      - title:
+          en: "ZenMarket, Osaka"
+          ja: "ZenMarket|（大阪）"
+        note:
+          en: "From customer support to directing marketing across 12 markets"
+          ja: "カスタマーサポートから、|12市場の|マーケティング統括へ"
+        source: https://www.nikorasu.dev/about
+    mahjong:
+      - title:
+          en: "Became a professional player"
+          ja: "プロ雀士に|なる"
+        note:
+          en: "Japan Professional Mahjong Association, 16th intake"
+          ja: "日本プロ麻雀協会 16期前期"
+        term: "日本プロ麻雀協会 16期"
+        source: https://npm2001.com/player/nicolas/
+      - title:
+          en: "Rookie King finalist"
+          ja: "第16期新人王戦 決勝進出"
+        note:
+          en: "In the first year as a pro"
+          ja: "プロ1年目"
+        term: "新人王戦"
+        source: https://npm2001.com/old/shinjin/16-shinjin.html
+  - year: 2018
+    mahjong:
+      - title:
+          en: "Promoted from D2 in 1st place"
+          ja: "雀王戦 D2リーグ 1位昇級"
+        note:
+          en: "The association’s league, Kansai"
+          ja: "関西本部"
+        term: "雀王戦"
+        source: https://x.com/kansai_npm/status/952095235739303937
+      - title:
+          en: "Won “Beat Takaharu Ooi”"
+          ja: "打倒！多井隆晴プロ 優勝"
+        term: "打倒！多井隆晴プロ"
+        source: https://x.com/takaharu_ooi/status/1015890932917362688
+  - year: 2021
+    tech:
+      - title:
+          en: "Frontend engineer, Synergy Marketing"
+          ja: "シナジーマーケティング フロントエンド|エンジニア"
+        note:
+          en: "React, Next.js and TypeScript for enterprise SaaS"
+          ja: "企業向けSaaSの|画面を|React、|Next.js、|TypeScriptで|開発"
+        source: https://www.nikorasu.dev/about
+      - title:
+          en: "Joined Vercel"
+          ja: "Vercelに|入社"
+        note:
+          en: "First Japanese-speaking customer success manager"
+          ja: "初の|日本語対応|カスタマーサクセス|マネージャー"
+        source: https://www.nikorasu.dev/about
+  - year: 2022
+    mahjong:
+      - title:
+          en: "Team champions, Kansai Battle Royale EX"
+          ja: "関西バトルロイヤルEX チーム優勝"
+        note:
+          en: "1st of 23 teams"
+          ja: "23チーム中1位"
+        term: "関西バトルロイヤルEX"
+        source: https://kansaibr.xyz/?p=5107
+  - year: 2023
+    mahjong:
+      - title:
+          en: "11th of 208 pros, EX Furinkazan IKUSA qualifier"
+          ja: "EX風林火山 IKUSA 予選11位"
+        note:
+          ja: "参加プロ208名"
+        term: "EX風林火山 IKUSA"
+        source: https://kinmaweb.jp/archives/195774
+      - title:
+          en: "Special guest of CARM, Argentina’s riichi club"
+          ja: "アルゼンチンの|CARMに|特別ゲストとして|招かれる"
+        note:
+          en: "Founding member of the Club Argentino de Riichi Mahjong"
+          ja: "Club Argentino de Riichi Mahjongの|創設メンバー"
+        source: https://x.com/CAMRiichi/status/1712242374464676118
+  - year: 2024
+    tech:
+      - title:
+          en: "Led customer success for Asia Pacific & Japan"
+          ja: "アジア太平洋・|日本の|カスタマーサクセス|チームを|率いる"
+        note:
+          en: "Vercel"
+          ja: "Vercel"
+        source: https://www.nikorasu.dev/about
+  - year: 2025
+    tech:
+      - title:
+          en: "Interim Japan Country Manager"
+          ja: "日本の|暫定|カントリーマネージャー"
+        note:
+          en: "Vercel, to November 2026"
+          ja: "Vercel、|2026年11月まで"
+        source: https://www.nikorasu.dev/about
+    mahjong:
+      - title:
+          en: "World Riichi Championship, Tokyo"
+          ja: "世界麻雀TOKYO2025"
+        note:
+          en: "Team Argentina"
+          ja: "アルゼンチン代表"
+        term: "世界麻雀TOKYO2025"
+        source: https://www.youtube.com/watch?v=IJrTiJl9dhQ
+
+# The last step. The tech side is `job`, at the top of this file.
+now:
+  mahjong:
+    title:
+      en: "Chasing the M.LEAGUE dream"
+      ja: "Mリーグという|夢を|追い続ける"
+    note:
+      en: "League play and refereeing in Kansai"
+      ja: "リーグ戦と、|関西の|麻雀大会の|審判"
+
+goal:
+  line:
+    en: "Be the first {non-Japanese} player in M.LEAGUE"
+    ja: "外国籍の|選手として|初めての|Mリーガーになること"
+  quote:
+    en: "Where there’s a will, there’s a way."
+    ja: "意志あるところに|道は|開ける。"
+  about:
+    en: "M.LEAGUE is Japan’s professional mahjong team league."
+    ja: "Mリーグは、|チーム対抗の|プロ麻雀リーグです。"
+  photo_caption:
+    en: "World Riichi Championship 2025, Tokyo, playing for Argentina"
+    ja: "世界麻雀TOKYO2025、|アルゼンチン代表として"
+
+contact:
+  line:
+    en: "I’m always up for a conversation about agents, AI coding tools in Japanese companies, Japan go-to-market or mahjong, in Japanese, English or Spanish."
+    ja: "エージェント、|日本企業での|AIコーディングツール、|日本での|{Go-to-Market}、|麻雀のことなら、|いつでも|気軽に|ご連絡ください。|日本語・|英語・|スペイン語の|どれでも|大丈夫です。"
+  email: ishihara@nikorasu.dev
+  routes:
+    - text:
+        en: "Mahjong appearances, media and lessons"
+        ja: "麻雀の|出演・|取材・|レッスン"
+      shown: nikorasu.pro
+      url:
+        en: https://www.nikorasu.pro/en#contact
+        ja: https://www.nikorasu.pro/#CONTACT
+    - text:
+        en: "Riichi coaching in English"
+        ja: "英語での|リーチ麻雀|コーチング"
+      shown: npmahjong.com
+      url:
+        en: https://npmahjong.com/contact
+    - text:
+        en: "Press kit: bios and photos"
+        ja: "プレスキット：|プロフィール文と写真"
+      shown: nikorasu.dev
+      url:
+        en: https://www.nikorasu.dev/press
+        ja: https://www.nikorasu.dev/ja/press
+    - text:
+        en: "Digital card, to save my details"
+        ja: "デジタル名刺|（連絡先の|保存）"
+      shown: card.nikorasu.dev
+      url:
+        en: https://card.nikorasu.dev
+
+languages:
+  - name: "Español"
+    lang: es
+    english: "Spanish"
+    level:
+      en: "Native"
+      ja: "ネイティブ"
+  - name: "English"
+    lang: en
+    english: "English"
+    level:
+      en: "Native-level"
+      ja: "ネイティブレベル"
+  - name: "日本語"
+    lang: ja
+    english: "Japanese"
+    level:
+      en: "Fluent"
+      ja: "流暢|（関西弁）"
+  - name: "Português"
+    lang: pt
+    english: "Portuguese"
+    level:
+      en: "Conversational"
+      ja: "日常会話"
+  - name: "Français"
+    lang: fr
+    english: "French"
+    level:
+      en: "Conversational"
+      ja: "日常会話"
+  - name: "Italiano"
+    lang: it
+    english: "Italian"
+    level:
+      en: "Conversational"
+      ja: "日常会話"
+  - name: "中文"
+    lang: zh
+    english: "Chinese"
+    level:
+      en: "Learning"
+      ja: "学習中"
+
+# Nine Gates (九蓮宝燈) waits on nine tiles, so keep nine links here.
+gates:
+  - { name: "nikorasu.dev", url: "https://www.nikorasu.dev", own: true }
+  - { name: "nikorasu.pro", url: "https://www.nikorasu.pro", own: true }
+  - { name: "NPMahjong", url: "https://npmahjong.com", own: true }
+  - { name: "GitHub", url: "https://github.com/nicolas-webdev" }
+  - { name: "X", url: "https://x.com/nikorasu_pro" }
+  - { name: "LinkedIn", url: "https://www.linkedin.com/in/nikorasu" }
+  - { name: "YouTube", url: "https://www.youtube.com/@nikorasupro" }
+  - { name: "Patreon", url: "https://www.patreon.com/xkime" }
+  - { name: "Email", url: "mailto:ishihara@nikorasu.dev", own: true }
+
+footer:
+  - [{ en: "Buenos Aires", ja: "ブエノスアイレス" }, { en: "Osaka", ja: "大阪" }]
+  - [{ en: "Argentina", ja: "アルゼンチン" }, { en: "Japan", ja: "日本" }]
+  - [{ en: "Dreams", ja: "夢" }, { en: "Reality", ja: "現実" }]
+
+# Headings, labels and search texts.
+ui:
+  title:
+    en: "Nicolas Ishihara | Pro Mahjong Player & Software Engineer"
+    ja: "石原ニコラス｜プロ雀士・ソフトウェアエンジニア"
+  # Shown in search results. JOB, COMPANY and ASSOCIATION are filled in from above.
+  description:
+    en: "JOB at COMPANY and professional mahjong player (ASSOCIATION), based in Osaka. Building the web by day, competing in mahjong by night."
+    ja: "COMPANYのJOB。ASSOCIATION所属のプロ雀士。大阪在住。昼はWebを作り、夜は麻雀で勝負する。"
+  job_at:
+    en: "JOB at COMPANY"
+    ja: "COMPANY JOB"
+  since:
+    en: ", since YEAR"
+    ja: "所属、YEAR年から"
+  portrait:
+    en: "Portrait of Nicolas Ishihara, drawn in text characters"
+    ja: "文字で描いた石原ニコラスの肖像"
+  photo:
+    en: "Nicolas at a mahjong table in a World Riichi Championship shirt with the flag of Argentina, reaching for a tile"
+    ja: "アルゼンチン国旗の入った世界麻雀のシャツを着て、麻雀卓で牌に手を伸ばすニコラス"
+  skip:
+    en: "Skip to content"
+    ja: "本文へスキップ"
+  sections:
+    en: "Sections"
+    ja: "ページ内の移動"
+  other_language:
+    en: "日本語"
+    ja: "English"
+  open_source:
+    en: "Open source"
+    ja: "オープンソース"
+  open_source_short:
+    en: "Code"
+    ja: "コード"
+  all_repositories:
+    en: "All repositories on GitHub"
+    ja: "GitHubのリポジトリ一覧"
+  source_code:
+    en: "Source"
+    ja: "ソース"
+  demo:
+    en: "Demo"
+    ja: "デモ"
+  journey:
+    en: "The Journey"
+    ja: "これまでの|歩み"
+  journey_short:
+    en: "Journey"
+    ja: "歩み"
+  now:
+    en: "Now"
+    ja: "現在"
+  goal:
+    en: "Goal"
+    ja: "目標"
+  contact:
+    en: "Get in touch"
+    ja: "お問い合わせ"
+  contact_short:
+    en: "Contact"
+    ja: "連絡先"
+  copy:
+    en: "Copy"
+    ja: "コピー"
+  copied:
+    en: "Copied"
+    ja: "コピーしました"
+  languages:
+    en: "Languages"
+    ja: "話せる|言語"
+  gates:
+    en: "Nine Gates"
+    ja: "九蓮宝燈"
+  gates_text:
+    en: "In mahjong, pure Nine Gates is the hand that wins on any of nine tiles. Here, every tile is a link."
+    ja: "純正九蓮宝燈は、|一から九まで、|どの牌でも|アガれる手。|ここでは、|九枚すべてが|リンクです。"
+  new_tab:
+    en: "opens in a new tab"
+    ja: "新しいタブで開きます"
+  updated:
+    en: "Updated"
+    ja: "最終更新"
+  edit:
+    en: "Edit this page on GitHub"
+    ja: "GitHubで|このページを|編集"
+  top:
+    en: "Back to top"
+    ja: "ページの|先頭へ"
